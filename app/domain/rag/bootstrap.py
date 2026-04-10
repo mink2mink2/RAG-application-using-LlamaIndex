@@ -45,11 +45,11 @@ def build_rag_components(root_dir: Path) -> tuple[AppConfig, DocumentService, Qu
 def _configure_llama_settings(config: AppConfig) -> None:
     Settings.llm = Ollama(
         model="qwen2.5:7b",
-        base_url="http://localhost:11434",
+        base_url=config.ollama_url,
     )
     Settings.embed_model = OllamaEmbedding(
         model_name="nomic-embed-text:latest",
-        base_url="http://localhost:11434",
+        base_url=config.ollama_url,
     )
     Settings.chunk_size = config.chunk_size
     Settings.chunk_overlap = config.chunk_overlap

@@ -11,6 +11,7 @@ class AppConfig:
     data_dir: Path
     storage_dir: Path
     metadata_path: Path
+    ollama_url: str
     chunk_size: int = 512
     chunk_overlap: int = 50
     similarity_top_k: int = 3
@@ -35,6 +36,7 @@ class AppConfig:
             data_dir=data_dir,
             storage_dir=storage_dir,
             metadata_path=storage_dir / "documents.json",
+            ollama_url=os.getenv("OLLAMA_URL"),
             redis_url=os.getenv("REDIS_URL", "redis://localhost:6379/0"),
             redis_password=os.getenv("REDIS_PASSWORD") or None,
             celery_task_always_eager=_env_bool("CELERY_TASK_ALWAYS_EAGER", True),
